@@ -1037,13 +1037,17 @@ body.haa-home {
   .haa-support-grid { grid-template-columns: 1fr; gap: 26px; }
   .haa-support-cta { border-left: none; border-top: 2px solid var(--haa-accent); padding: 22px 0 0; }
 }
-  </style>
-<link rel="stylesheet" href="navigation.css?v=20261113-menu"><link rel="stylesheet" href="enhancements.css?v=20261113"></head>
+  
+/* Six operational cards: equal rows on wide screens and tablets. */
+@media (min-width: 901px) { .work .card-grid > .work-card:nth-child(n) { grid-column: span 2; } }
+@media (min-width: 601px) and (max-width: 900px) { .work .card-grid > .work-card:last-child { grid-column: span 1; } }
+</style>
+<link rel="stylesheet" href="navigation.css?v=20261129-oversight"><link rel="stylesheet" href="enhancements.css?v=20261113"></head>
 
 <body class="haa-home" style="margin:0;background:#f7f6f2;color:#142029;">
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><strong>Housing Accountability Archive</strong><span>Documenting Housing. Advancing Accountability.</span></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-toggle-lines"></span></button><nav class="site-nav" id="primary-navigation" aria-label="Primary navigation"><a href="index.html" aria-current="page">Home</a><a href="findings.html">Findings</a><a href="publications.html">Publications</a><a href="participant-support.html#advocacy">Participant Advocacy</a><a href="records-verification.html">Records Verification</a><a href="learn.html">Learn</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://ko-fi.com/housingaccountabilityarchive" target="_blank" rel="noopener noreferrer" data-haa-support>Support HAA</a></nav></div></header>
+  <header class="site-header"><div class="nav-wrap"><a class="brand" href="index.html"><strong>Housing Accountability Archive</strong><span>Documenting Housing. Advancing Accountability.</span></a><button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-toggle-lines"></span></button><nav class="site-nav" id="primary-navigation" aria-label="Primary navigation"><a href="/index.html" aria-current="page">Home</a><a href="/findings.html">Findings</a><a href="/publications.html">Publications</a><a href="/public-oversight.html">Public Oversight</a><a href="/participant-support.html#advocacy">Participant Advocacy</a><a href="/records-verification.html">Records Verification</a><a href="/learn.html">Learn</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://ko-fi.com/housingaccountabilityarchive" target="_blank" rel="noopener noreferrer" data-haa-support>Support HAA</a></nav></div></header>
 
   <main id="main-content">
     <section class="hero">
@@ -1163,10 +1167,17 @@ body.haa-home {
             </p>
             <a href="participant-support.html#advocacy">Explore participant advocacy</a>
           </article>
+          <article class="work-card">
+            <p class="card-number">06</p>
+            <h3>Civic reporting &amp; public oversight</h3>
+            <p>Follow public meetings, funding decisions and institutional commitments; explain their implications for housing participants and track implementation.</p>
+            <a href="public-oversight.html">Explore the Housing Governance Monitor</a>
+          </article>
         </div>
       </div>
     </section>
 
+    <section class="section section-muted" aria-labelledby="governance-heading"><div class="shell framework-grid"><div><p class="section-kicker">Civic reporting &amp; public oversight</p><h2 id="governance-heading">Follow decisions from the public record to implementation.</h2></div><div><p>The Housing Governance Monitor connects meeting agendas, recorded decisions, public expenditures and institutional commitments with HAA’s independent research. Follow official sources, understand what changes mean for housing participants, and distinguish adopted decisions from proposals and unresolved questions.</p><p><a class="text-link" href="public-oversight.html">Explore the monitor →</a> · <a class="text-link" href="editorial-standards.html">Read our editorial standards →</a></p></div></div></section>
     <section class="current section">
       <div class="shell">
         <div class="current-panel">
@@ -1348,7 +1359,7 @@ body.haa-home {
           <p class="section-kicker">Support HAA</p>
           <h2 id="support-haa-title">Sustain the investigation. Strengthen the advocacy.</h2>
           <p>Housing Accountability Archive combines independent investigative reporting, documentary research, and housing rights advocacy to examine how publicly funded housing programs operate and how administrative decisions affect participants.</p>
-          <p>Your support helps fund records acquisition, evidence verification, public-interest publications, and participant-informed accountability work. Public findings remain accessible to everyone, and contributions do not influence investigative conclusions or determine access to advocacy.</p>
+          <p>Your support helps fund records acquisition, evidence verification, civic reporting, public-interest publications, and participant-informed accountability work. Public findings remain accessible to everyone, and contributions do not influence investigative conclusions or determine access to advocacy.</p>
         </div>
         <div class="haa-support-cta">
           <a class="button button-primary" href="https://ko-fi.com/housingaccountabilityarchive" target="_blank" rel="noopener noreferrer" data-haa-support>Support HAA on Ko-fi</a>
@@ -1371,7 +1382,7 @@ body.haa-home {
     </section>
   </main>
 
-  <footer class="site-footer"><div class="footer-inner"><div class="footer-grid"><div><h2>Housing Accountability Archive</h2><p>An independent, participant-founded public-interest documentation and records-verification project.</p></div><div><h3>Explore</h3><p><a href="updates.html">Updates</a> · <a href="contact.html">Contact</a> · <a href="https://ko-fi.com/housingaccountabilityarchive" target="_blank" rel="noopener noreferrer" data-haa-support>Support HAA</a></p><p class="footer-date">Site updated November 13, 2026</p></div><div class="footer-projects"><h3>Related Projects</h3><ul class="footer-links"><li><a href="https://administrativedisplacement.org/" rel="external">AdministrativeDisplacement.org</a></li><li><a href="https://walterescobar.org/" rel="external">WalterEscobar.org — Founder &amp; Publisher</a></li></ul></div></div><p class="footer-disclaimer">This website provides public education and records literacy. It is not legal or medical advice, does not determine compliance or liability, and does not publish unresolved participant-specific findings. Sensitive records are summarized, redacted, controlled, or withheld to protect privacy.</p></div></footer>
-  <script src="script.js?v=20261113-menu"></script>
+  <footer class="site-footer"><div class="footer-inner"><div class="footer-grid"><div><h2>Housing Accountability Archive</h2><p>An independent, participant-founded public-interest documentation and records-verification project.</p></div><div><h3>Explore</h3><p><a href="updates.html">Updates</a> · <a href="contact.html">Contact</a> · <a href="https://ko-fi.com/housingaccountabilityarchive" target="_blank" rel="noopener noreferrer" data-haa-support>Support HAA</a></p><p class="footer-date">Site updated November 29, 2026</p></div><div class="footer-projects"><h3>Related Projects</h3><ul class="footer-links"><li><a href="https://administrativedisplacement.org/" rel="external">AdministrativeDisplacement.org</a></li><li><a href="https://walterescobar.org/" rel="external">WalterEscobar.org — Founder &amp; Publisher</a></li></ul></div></div><p class="footer-disclaimer">This website provides public education and records literacy. It is not legal or medical advice, does not determine compliance or liability, and does not publish unresolved participant-specific findings. Sensitive records are summarized, redacted, controlled, or withheld to protect privacy.</p></div></footer>
+  <script src="script.js?v=20261129-oversight"></script>
 </body>
 </html>

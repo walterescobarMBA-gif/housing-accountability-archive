@@ -1,7 +1,7 @@
 // Keep the same research, advocacy and support destinations on older static pages.
 document.querySelectorAll(".site-nav").forEach((navigation) => {
   const destinations = [
-    ["index.html","Home"],["findings.html","Findings"],["publications.html","Publications"],
+    ["index.html","Home"],["findings.html","Findings"],["publications.html","Publications"],["public-oversight.html","Public Oversight"],
     ["participant-support.html#advocacy","Participant Advocacy"],["learn.html","Learn"],
     ["records-verification.html","Records Verification"],["about.html","About"],["contact.html","Contact"]
   ];
@@ -11,7 +11,7 @@ document.querySelectorAll(".site-nav").forEach((navigation) => {
   navigation.textContent = "";
   destinations.forEach(([href,label])=>{
     const link=document.createElement("a");
-    link.href=href; link.textContent=label;
+    link.href="/"+href; link.textContent=label;
     if(page===href.split("#")[0])link.setAttribute("aria-current","page");
     navigation.append(link);
   });
@@ -36,6 +36,10 @@ document.querySelectorAll(".site-nav").forEach((navigation) => {
 });
 
 document.querySelectorAll(".site-footer").forEach((footer) => {
+  const links = document.createElement("p");
+  links.className = "haa-footer-support";
+  [["/public-oversight.html","Public Oversight"],["/editorial-standards.html","Editorial standards"],["/support.html","Funding transparency"]].forEach(([href,label],i)=>{ if(i) links.append(" · "); const a=document.createElement("a"); a.href=href; a.textContent=label; links.append(a); });
+  (footer.querySelector(".footer-inner") || footer).append(links);
   if (footer.querySelector('a[data-haa-support], a[href="' + haaSupportUrl + '"]')) return;
   const destination = footer.querySelector(".footer-inner") || footer;
   const paragraph = document.createElement("p");
@@ -100,6 +104,8 @@ if (menuToggle && siteNav) {
 }
 
 const archiveItems = [
+  {type:"review", title:"Housing Governance Monitor", summary:"Public meetings, funding, decisions and implementation tracking.", href:"public-oversight.html", keywords:"public oversight civic reporting housing governance meeting budget contract decisions"},
+  {type:"records", title:"Editorial standards", summary:"Reporting independence, attribution, corrections and participant privacy.", href:"editorial-standards.html", keywords:"journalism editorial corrections conflicts source attribution"} ,
   {
     type: "navigation",
     title: "Participant support",

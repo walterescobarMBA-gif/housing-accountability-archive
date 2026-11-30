@@ -1,4 +1,4 @@
-/* Shared primary navigation: six destinations, consistent across HAA. */
+/* Shared primary navigation: consistent destinations, consistent across HAA. */
 .site-header {
   position: sticky;
   top: 0;
@@ -86,7 +86,7 @@
 .site-header .menu-toggle-lines {position: relative;}
 .site-header .menu-toggle-lines::before {position: absolute; left: 0; top: -6px;}
 .site-header .menu-toggle-lines::after {position: absolute; left: 0; top: 6px;}
-@media (max-width: 1100px) {
+@media (max-width: 1280px) {
   .site-header .nav-wrap {flex-wrap: wrap; gap: 12px;}
   .site-header .brand {flex: 1 1 calc(100% - 60px);}
   .site-header .brand strong {font-size: 1rem;}
@@ -139,7 +139,7 @@
   background: #6f211f;
   border-color: #6f211f;
 }
-@media (max-width: 1100px) {
+@media (max-width: 1280px) {
   .site-header .site-nav {
     gap: 0;
     padding: 10px 12px 14px;
