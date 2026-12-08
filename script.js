@@ -16,21 +16,20 @@ document.querySelectorAll(".site-nav").forEach((navigation) => {
     navigation.append(link);
   });
   const link = support || document.createElement("a");
-  link.href="https://ko-fi.com/housingaccountabilityarchive";link.textContent="Support HAA";
-  link.target="_blank";link.rel="noopener noreferrer";link.dataset.haaSupport="";
+  link.href="/support.html";link.textContent="Support HAA";
+  link.removeAttribute("target");link.removeAttribute("rel");link.dataset.haaSupport="";
+  if(page==="support.html")link.setAttribute("aria-current","page");else link.removeAttribute("aria-current");
   navigation.append(link);
 });
 
-// Add a consistent, accessible Ko-fi support link across HAA pages.
-const haaSupportUrl = "https://ko-fi.com/housingaccountabilityarchive";
+// Add a consistent, accessible support page link across HAA pages.
+const haaSupportUrl = "/support.html";
 
 document.querySelectorAll(".site-nav").forEach((navigation) => {
   if (navigation.querySelector('a[data-haa-support], a[href="' + haaSupportUrl + '"]')) return;
   const supportLink = document.createElement("a");
   supportLink.href = haaSupportUrl;
   supportLink.textContent = "Support HAA";
-  supportLink.target = "_blank";
-  supportLink.rel = "noopener noreferrer";
   supportLink.dataset.haaSupport = "";
   navigation.append(supportLink);
 });
@@ -47,9 +46,7 @@ document.querySelectorAll(".site-footer").forEach((footer) => {
   paragraph.append("Help sustain independent investigations and housing rights advocacy: ");
   const link = document.createElement("a");
   link.href = haaSupportUrl;
-  link.textContent = "Support HAA on Ko-fi";
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
+  link.textContent = "Support HAA";
   link.dataset.haaSupport = "";
   paragraph.append(link);
   destination.append(paragraph);
